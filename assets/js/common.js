@@ -1,4 +1,13 @@
 $(document).ready(function() {
+  // Keep the news button label in sync with Bootstrap's collapse state.
+  $('.news-more').on('shown.bs.collapse hidden.bs.collapse', function() {
+    const news = $(this).closest('.news');
+    const expanded = news.find('.news-more.show').length > 0;
+    news.find('.news-toggle')
+      .text(expanded ? 'Show less' : 'Show all news')
+      .attr('aria-expanded', String(expanded));
+  });
+
   // add toggle functionality to abstract and bibtex buttons
   $('a.abstract').click(function() {
     $(this).parent().parent().find(".abstract.hidden").toggleClass('open');
