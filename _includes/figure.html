@@ -4,6 +4,7 @@
 
   <picture>
     {% if site.imagemagick.enabled %}
+    {% unless include.path contains '.gif' %}
     {% for i in site.imagemagick.widths -%}
       <source
         class="responsive-img-srcset"
@@ -11,6 +12,7 @@
         srcset="{{ img_path | relative_url }}-{{ i }}.webp"
       />
     {% endfor -%}
+    {% endunless %}
     {% endif %}
 
     <!-- Fallback to the original file -->
